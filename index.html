@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Capitola</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#221c44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <div id="screen"><canvas id="canvas"></canvas></div>
+
+  <div id="pad" aria-hidden="true">
+    <div id="stickZone"><div id="stick"><i class="n"></i><i class="e"></i><i class="s"></i><i class="w"></i><b id="nub"></b></div></div>
+    <div id="faceZone">
+      <div class="btn a" data-key="A">A</div>
+      <div class="btn b" data-key="B">B</div>
+    </div>
+    <div class="pill l" data-key="L">L</div>
+    <div class="pill r" data-key="R">R</div>
+    <div class="pill select" data-key="Select">Select</div>
+    <div class="pill menu" data-key="Start">Menu</div>
+  </div>
+
+  <nav id="tools">
+    <button id="run" aria-pressed="false">Run</button>
+    <button id="speed" aria-pressed="false">Speed</button>
+    <button id="lang">EN / ES</button>
+    <button id="gear" aria-label="Options">Options</button>
+  </nav>
+</main>
+
+<section id="boot" class="cover">
+  <div class="box"><span class="tag">Capitola</span>
+    <p id="bootText">Starting up…</p>
+    <div id="bootButtons"></div>
+  </div>
+</section>
+
+<section id="sheet" class="cover" hidden>
+  <div class="box"><span class="tag">Options</span>
+    <div class="scroll">
+      <button id="resume" class="main">Back to the game</button>
+
+      <h2>Controls</h2>
+      <label>Button size <input id="size" type="range" min="80" max="130" step="5"></label>
+      <label>See-through (sideways) <input id="fade" type="range" min="0" max="80" step="5"></label>
+      <label>Buzz on touch <input id="buzz" type="checkbox"></label>
+      <label>Touch the game picture <input id="tap" type="checkbox"></label>
+      <p class="note">Tap the picture for A. Swipe it to move one step in a menu.</p>
+      <label>Left-handed <input id="lefty" type="checkbox"></label>
+
+      <h2>Game</h2>
+      <label>Sound <input id="volume" type="range" min="0" max="100" step="5"></label>
+      <label>Speed button
+        <select id="fast"><option value="2">2 times</option><option value="3">3 times</option><option value="4">4 times</option></select></label>
+
+      <h2>Saved games</h2>
+      <div class="row"><button id="export">Save a copy to phone</button><button id="import">Load a copy</button></div>
+      <p class="note" id="about"></p>
+
+      <h2>Game file</h2>
+      <button id="newGame">Load a newer game file</button>
+    </div>
+  </div>
+</section>
+
+<section id="ask" class="cover" hidden>
+  <div class="box"><span class="tag">Are you sure?</span><p id="askText"></p>
+    <div class="row"><button id="askNo">Cancel</button><button id="askYes" class="main">Yes</button></div></div>
+</section>
+
+<div id="toast" role="status" hidden></div>
+<input id="file" type="file" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
